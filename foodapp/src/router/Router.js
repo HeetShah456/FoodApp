@@ -14,6 +14,7 @@ import AddMenu from "../pages/dashboard/admin/AddMenu.jsx";
 import ManageItems from "../pages/dashboard/admin/ManageItems.jsx";
 import UpdateMenu from "../pages/dashboard/admin/UpdateMenu.jsx";
 import Payment from "../pages/home/shop/Payment.jsx";
+import Order from "../pages/dashboard/Order.jsx";
 const router=createBrowserRouter([
     {
         path:"/",
@@ -27,6 +28,14 @@ const router=createBrowserRouter([
                 path:"/menu",
                 element:<PrivateRouter><Menu/></PrivateRouter>
             },
+            {
+        path: "/order",
+        element: (
+          <PrivateRouter>
+            <Order/>
+          </PrivateRouter>
+        ),
+      },
             {
                 path:"/update-profile",
                 element:<UpdateProfile/>

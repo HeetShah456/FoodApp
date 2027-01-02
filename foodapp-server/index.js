@@ -13,21 +13,35 @@ app.use(cors());
 app.use(express.json());
 
 //stripe payment routes
+
 app.post("/create-payment-intent", async (req, res) => {
-  const { price } = req.body;
-  const amount = price * 100;
+  try {
+    const { price } = req.body;
 
-  // Create a PaymentIntent with the order amount and currency
-  const paymentIntent = await stripe.paymentIntents.create({
-    amount: amount,
-    currency: "inr",
-    payment_method_types: ["card"],
-  });
+    const amount = Math.round(Number(price) * 100);
 
-  res.send({
-    clientSecret: paymentIntent.client_secret,
-  });
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: amount,
+      currency: "inr",
+      automatic_payment_methods: {
+        enabled: true,
+      },
+    });
+
+    res.send({
+      clientSecret: paymentIntent.client_secret,
+    });
+
+  } catch (error) {
+    console.error("Stripe Error:", error);
+
+    res.status(error.statusCode || 500).json({
+      message: error.message,
+    });
+  }
 });
+
+
 
 
 //mongodb configuration
@@ -40,10 +54,11 @@ mongoose.connect(process.env.MONGO_URI).then(
 const menuRoutes=require('./api/routes/menuRoutes');
 const cartRoutes=require('./api/routes/cartRoutes');
 const userRoutes=require('./api/routes/userRoutes');
+const paymentRoutes=require('./api/routes/paymentRoute');
 app.use("/menu",menuRoutes);
 app.use("/carts",cartRoutes);
 app.use('/users',userRoutes);
-
+app.use('/payments',paymentRoutes);
 // jwt 
 app.post('/jwt',async(req,res)=>{
     const user=req.body;

@@ -12,17 +12,23 @@ const Payment = () => {
 
   console.log(cart);
   //   calculate final price
-  const cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const cartTotal = cart.reduce((sum, item) => sum + Number(item.price), 0);
   const totalPrice = cartTotal;
 
-  //   console.log(totalPrice);
+  //  console.log(totalPrice);
+   console.log("Total Price:", totalPrice);
+  console.log("Price Type:", typeof totalPrice);
   return (
-    <div className="max-w-screen-2xl container mx-auto xl:px-24 px-4 py-28">
+  <div className="max-w-screen-2xl container mx-auto xl:px-24 px-4 py-28">
+    {cart.length > 0 ? (
       <Elements stripe={stripePromise}>
         <CheckoutForm price={totalPrice} cart={cart} />
       </Elements>
-    </div>
-  );
+    ) : (
+      <p>Loading cart...</p>
+    )}
+  </div>
+);
 };
 
 export default Payment;

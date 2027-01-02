@@ -36,23 +36,14 @@ const Navbar = () => {
           <summary className='font-bold text-lg'>Menu</summary>
           <ul className="p-2 bg-base-100 w-40 z-10 text-lg">
             <li ><a href="/menu">ALL</a></li>
-            <li><a>Pizza</a></li>
+            
           </ul>
         </details>
       </li>
 
-      <li tabIndex={0}>
-        <details>
-          <summary className='text-lg font-bold'>Service</summary>
-          <ul className="p-2 bg-base-100 w-40 z-10 text-lg">
-            <li><a>ONLINE ORDER</a></li>
-            <li><a>DINE IN</a></li>
-            <li><a>ORDER TRACKING</a></li>
-          </ul>
-        </details>
-      </li>
+     
 
-      <li><a className='text-lg font-bold'>Offers</a></li>
+      
     </>
   )
 
@@ -107,9 +98,7 @@ const Navbar = () => {
         {/* Navbar End */}
         <div className="navbar-end">
           {/* Search button */}
-          <button className="btn btn-ghost btn-circle  lg-flex">
-      <svg aria-label="Search" xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg>
-    </button>
+          
           {/* Cart Button */}
           <Link to="cart-page">
           <div tabIndex={0} role="button"
